@@ -12,8 +12,8 @@ if __name__ == '__main__':
 
     # Estimate a line: final = slope * midterm + y_intercept
     line = [0, 0] # TODO) Find the best [slope, y_intercept] from 'data'
-    A = np.vstack(np.array(x for x in range data[x][0]), np.ones(len(data[:, 0]))).T
-    b = np.array(y for y in range data[y][1])
+    A = np.vstack((data[:,0], np.ones(data[:,0].shape))).T
+    b = data[:,1]
     line = np.linalg.pinv(A) @ b
 
     # Predict scores
